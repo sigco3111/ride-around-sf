@@ -1,0 +1,55 @@
+name: Deploy Korean Ride Around SF to Pages
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['README.md', 'README.en.md', 'desktop-*.png']
+  workflow_dispatch:
+
+concurrency:
+  group: ride-around-sf-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build
+      - name: Include distribution notices and check the localized bundle
+        shell: bash
+        run: |
+          rm -f dist/oa-0.8.0.js
+          cp LICENSE DATA-LICENSE.md dist/
+          test -f dist/hangul.woff2
+          test -f dist/OFL-NotoSansKR.txt
+          test -f dist/credits.json
+          grep -q 'lang="ko"' dist/index.html
+          if grep -rlE '/api/log|oa-0\.8\.0|window\.oa\(' dist/index.html dist/journey dist/assets --include='*.js' --include='*.html'; then exit 1; fi
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: build
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
