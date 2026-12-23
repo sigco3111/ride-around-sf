@@ -1,6 +1,6 @@
 /** The small stories: which are found, which one is near. */
 import { json } from '../../core/net';
-export interface Find { t: string; s: string; x: number; z: number; r: number; found?: boolean }
+export interface Find { t: string; s: string; kt?: string; ks?: string; x: number; z: number; r: number; found?: boolean }
 export interface Keep { finds?: string[]; used?: string[]; quality?: string; volume?: number; hour?: number }
 export const keep: Keep = (() => { try { return JSON.parse(localStorage.getItem('ridearoundsf') ?? '{}'); } catch { return {}; } })();
 export const save = () => { try { localStorage.setItem('ridearoundsf', JSON.stringify(keep)); } catch { /* private windows */ } };

@@ -5,7 +5,7 @@ interface Box { path: Path2D; x0: number; z0: number; x1: number; z1: number }
 interface Chain { name: string; tier: number; pts: number[]; at: number[]; len: number }
 interface Hood { name: string; x: number; z: number; r: number }
 const TIER: Record<string, number> = { cycleway: 0, path: 0, pedestrian: 1, service: 1, busway: 1, living_street: 2, unclassified: 2, residential: 2, tertiary: 3, secondary: 3, primary: 4, trunk: 4, motorway_link: 5, motorway: 5 }, WIDE = [2.4, 4.5, 9, 12, 16, 13], THIN = [0, .4, .75, 1.25, 1.9, 1.7], CELL = 1024;
-export const INK = '#17292c', PAPER = '#f7efdf', BRIDGE = '#c8452d', POPPY = '#f0a02a', LIME = '#b4da2c', FONT = 'Commissioner, system-ui, sans-serif';
+export const INK = '#17292c', PAPER = '#f7efdf', BRIDGE = '#c8452d', POPPY = '#f0a02a', LIME = '#b4da2c', FONT = 'Commissioner, Hangul, system-ui, sans-serif';
 const FIX: Record<string, string> = { 'Presidio National Park': 'The Presidio', 'Fishermans Wharf': 'Fisherman\u2019s Wharf', 'Aquatic Park / Ft. Mason': 'Aquatic Park', 'Lincoln Park / Ft. Miley': 'Lands End', 'Downtown / Union Square': 'Union Square', 'Laurel Heights / Jordan Park': 'Laurel Heights', 'Mt. Davidson Manor': 'Mount Davidson', 'Candlestick Point SRA': 'Candlestick Point', 'Yerba Buena Island': 'Yerba Buena' };
 export const hoodName = (s: string) => FIX[s] ?? s.split(' / ')[0];
 const KNOWN: Record<string, string> = { 'Dwight D. Eisenhower Highway': 'Bay Bridge', 'Route 80': 'Interstate 80' };
