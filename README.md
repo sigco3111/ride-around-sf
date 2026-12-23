@@ -1,68 +1,80 @@
-# Ride Around SF
+# 샌프란시스코 라이딩
 
-[![Ride Around SF](public/card.jpg)](https://ridearoundsf.com)
+**[브라우저에서 플레이](https://sigco3111.github.io/ride-around-sf/)** · [원작 저장소](https://github.com/asadbekdev/ride-around-sf) · [원작 사이트](https://ridearoundsf.com/) · [영문 원본 README](README.en.md)
 
-**Ride an e-scooter around the real San Francisco, in your browser: [ridearoundsf.com](https://ridearoundsf.com)**
+샌프란시스코 만 위로 날아들어 전동 킥보드로 언덕과 골목을 달리는 3D 도시 탐험 게임입니다. 경주 순위나 정해진 동선은 없습니다. 지도에서 다음 목적지를 고르거나, 킥보드에서 내려 걸으며 도시 곳곳에 숨은 이야기를 찾아보세요. 길과 지형은 실제 도시 데이터를 바탕으로 하며 상점 간판의 이름은 원작에서 만든 것입니다.
 
-Every street is in it, all 1,190 miles, with 164,552 buildings and 349,177 trees, in the places where they really are. It is built from OpenStreetMap, the city's open data and laser surveys from the air. Shop names are invented.
+## PC에서 본 한국어판
 
-Inspired by [bikearoundnyc.com](https://bikearoundnyc.com) by [@anmoltukrel](https://x.com/anmoltukrel); no code or models were taken from it. Made in 23.7 hours with Claude Opus 5.6 and 69 agents, most of which had one small job.
+![한국어판의 PC 시작 화면. 샌프란시스코 만 위에 금문교와 시작 버튼이 보인다.](desktop-landing.png)
 
-## Run it
+한국어 빌드를 PC 크기의 Chrome에서 직접 캡처한 시작 화면입니다.
 
-    npm install
-    npm run dev
+## 조작법
 
-That is all: the finished city is in `public/`. It needs a browser with WebGPU or WebGL 2.
+| 상황 | PC 입력 | 터치 입력 |
+| --- | --- | --- |
+| 킥보드 주행 | `W` 가속, `A` `D` 방향, `S` 또는 `Space` 브레이크 후 후진, `Shift` 발차기 | 왼손 조이스틱으로 방향, 오른손 버튼으로 가속·브레이크·후진·발차기 |
+| 걸어서 이동 | `E` 내리기/가까운 킥보드 타기, `W A S D` 걷기, `Shift` 달리기, `Space` 점프 | 내리기, 가까운 킥보드에서 타기, 조이스틱과 점프 버튼 |
+| 카메라 | 화면 클릭 후 마우스로 둘러보기, `C` 시점 전환, `F` 사진 찍기 | 게임 화면의 빈 곳을 손가락으로 밀어 둘러보기, 화면의 시점 전환 버튼 |
+| 탐색·복귀 | `M` 지도, `R` 도로/보도로 복귀, `P` 또는 `Esc` 일시 정지 | 미니맵을 눌러 전체 지도, 화면의 일시 정지 메뉴 |
+| 도시와 상호 작용 | `B` 벨, 케이블카 근처에서 `G` 붙잡기/놓기 | 케이블카 근처에서 나타나는 화면 안내를 누르기 |
 
-    npx vite build         # finished game in dist/, any static host can serve it
-    npm run check          # types
-    npm run robot          # a robot rider that looks for places to get stuck, 2 to 4 minutes (needs Google Chrome)
+휴대폰은 가로 화면을 권장합니다. 지원되는 환경이라면 세로로 계속하는 옵션이 나타납니다. 화면이 끊기면 일시 정지 메뉴에서 화질을 낮추세요.
 
-Keys: W go, A D steer, S or Space brake and then back up, Shift kick, drag to look, M map, Esc pause, G hold on to a cable car.
+## 구현된 시스템 상세
 
-## Make your neighborhood right
+### 킥보드와 도보 모드
 
-You know your block better than any laser scan does.
+킥보드 브레이크는 바로 후진하지 않고 먼저 감속합니다. 급한 언덕에서 발차기로 속도를 보조할 수 있습니다. 1인칭은 거리와 계기판을 가까이에서 보여주고, 3인칭은 라이더와 킥보드 주변을 함께 보여줍니다. 내려서 걸어도 킥보드는 내려선 자리에 남습니다. 지도에서 초록색 점을 보면 도시 곳곳에 세워진 다른 킥보드를 찾을 수 있습니다.
 
-- **No code:** [say what is wrong or missing](https://github.com/asadbekdev/ride-around-sf/issues/new?template=my-street.yml) on a street you know.
-- **A little code:** one command turns any building in the city into a small file you can edit: `npm run building -- 37.75985,-122.42115 "Corner House"`. [How it works](docs/your-building.md).
+### 미니맵, 전체 지도, 발견 기록
 
-[![Before and after](docs/your-building.jpg)](docs/your-building.md)
+- 원형 미니맵을 열면 전체 지도가 나옵니다. 큰 초록 점은 내 킥보드, 다른 초록 점은 탈 수 있는 킥보드입니다. 원하는 도로나 킥보드를 선택해 그곳에서 다시 출발할 수 있습니다.
+- 140개 발견 이야기는 길 주변의 위치에 연결됩니다. 가까이 갔을 때 거리와 각 이야기의 탐색 반경을 비교해 적절한 이야기 하나를 띄웁니다. 이미 찾은 이야기는 지도에 주황색으로 표시됩니다.
+- 28개 장소 이름은 한국어 표시를 사용합니다. 발견 이야기의 영문 내부 키는 유지해, 같은 사이트에서 표시 언어가 바뀌더라도 진행 키가 달라지지 않습니다. 원작 주소의 데이터를 한국어판 주소로 자동 이동하지는 않습니다.
 
-More in [CONTRIBUTING.md](CONTRIBUTING.md).
+### 도시와 환경
 
-## How it is built
+건물, 수목, 도로, 만의 해안선을 가까운 범위부터 불러옵니다. 케이블카와 전차, 차량, 보행자 및 거리 소리가 각기 다른 기능으로 동작합니다. 일시 정지 메뉴에서는 시간대와 소리를 조절할 수 있고, 사진 모드는 브라우저에서 보이는 도시를 담습니다.
 
-three.js (WebGPU, with WebGL 2 as fallback), TypeScript, Vite. No game engine.
+## 기술 상세
 
-| | |
-|---|---|
-| `src/core/` | the world, the ride, loading, keeping it smooth |
-| `src/features/` | one folder for each thing in the city: houses, trees, cable cars, sounds, gas stations ... |
-| `public/world/` | the city in 256 m tiles |
-| `pipeline/` | Python: from open data to those tiles |
-| `tools/` | pictures, measurements, the robot rider |
-| `server/` | the small server that keeps the record of rides on ridearoundsf.com; the game runs without it |
+| 기술/파일 | 하는 일 |
+| --- | --- |
+| TypeScript + Vite | 타입 검사, 코드 분할, 정적 배포 빌드. 상대 기본 경로를 사용해 GitHub Pages의 저장소 하위 경로에도 배포합니다. |
+| three.js | WebGPU 렌더링과 WebGL 2 대체 경로. 화질 자동 조절과 낮음·중간·높음 수동 설정은 원작을 유지합니다. |
+| `src/core/` | 주행 상태, 256m 도시 타일 로딩, 렌더링 상태와 기기 그래픽 오류 복구. |
+| `src/features/` | 탐색 UI와 도시 기능. 건물, 교량, 전차, 거리 소리 등은 별도 기능입니다. |
+| `public/world/` | 도로와 건물, 바닥 및 거리 시설을 담은 데이터. 도시 좌표의 원점은 37.7700, -122.4376이고 단위는 m, x는 동쪽, z는 남쪽입니다. |
+| `pipeline/` | 원본 공개 지리 데이터를 도시 타일로 바꾸는 Python 전처리. 완성된 도시는 저장소에 들어 있어 플레이나 일반 빌드에서 다시 다운로드할 필요가 없습니다. |
+| `tools/squeeze.mjs` | 빌드 마지막에 원본 수치를 보존한 채 타일 데이터의 차분과 바이트 배열을 재배치하고 압축합니다. 일부 노면 표식도 해당 타일에 같이 실립니다. |
+| `public/journey/` | 초기 화면, 140개 이야기, 28개 장소 이름. `t`와 `s`는 원문, `kt`와 `ks`는 한국어 표시입니다. |
 
-Start with [docs/HOW.md](docs/HOW.md): the data format and the rules the agents worked by. Then there is one short page for each part in [docs/](docs).
+한국어 Pages 빌드는 원작 통계 전송과 `/api/log` 호출을 사용하지 않습니다. 게임의 3D 오류 화면과 다시 시도 경로는 유지했습니다. OG 미리보기와 공유 주소는 이 한국어 배포판을 가리킵니다. 배경의 실제 도로명과 원작 간판·음성은 그대로 살렸습니다.
 
-## Use the city
+## 로컬 실행
 
-`public/world/` holds streets with their real widths, building outlines with heights, kinds and years, ground, trees and street furniture. Reading a tile takes a few lines: see `unpack()` in [pipeline/common.py](pipeline/common.py) and [src/core/tile.ts](src/core/tile.ts). 0.0 is at 37.7700, -122.4376; x is east, z is south, in metres.
+Node.js 22와 WebGPU 또는 WebGL 2를 지원하는 최신 브라우저를 권장합니다.
 
-## Another city
+```sh
+npm ci
+npm run dev
+npm run build
+npm run preview
+```
 
-Nobody has done it yet, so expect work. It should be possible wherever there is OpenStreetMap and a laser survey.
+`npm run build`는 TypeScript 검사를 한 다음 `dist/`에 정적 사이트를 만듭니다. GitHub Pages 배포 워크플로에서는 사용하지 않는 원작 통계 스크립트를 배포 산출물에서 제외하고 라이선스 문서를 함께 싣습니다.
 
-1. `pipeline/common.py`: the origin and how many tiles there are. `pipeline/fetch.py`: the box and where the data comes from. Streets and terrain come from sources for the whole world; building outlines, trees, parcels and building years come from San Francisco's own open data and need a counterpart in your city.
-2. `python3 -m venv .venv && .venv/bin/pip install -r pipeline/requirements.txt`, `.venv/bin/python pipeline/fetch.py`, then `pipeline/x_heights.py` (see its head) and `pipeline/all.sh`.
-3. What makes it San Francisco is separate: landmarks, bridges, cable cars, streetcars, the way the houses look, fog, names and stories, each in its own folder in `src/features/`. Leave them out and put your own in.
+## 확인 범위
 
-If you try it, open an issue. I would love to see it.
+TypeScript 검사, 정적 빌드 및 PC Chrome에서 한국어 시작 화면과 출발 입력을 확인했습니다. 테스트 환경의 소프트웨어 그래픽은 느려서 전체 주행, 장시간의 타일 로딩과 실기기 터치 성능까지는 확인하지 못했습니다.
 
-## Licences
+## 저작권과 데이터 출처
 
-Code: [MIT](LICENSE). City data: [ODbL](DATA-LICENSE.md), because it is made from OpenStreetMap (© OpenStreetMap contributors). Textures, models, sounds and fonts keep their own open licences, all listed in [public/credits.json](public/credits.json).
+**Asadbek Noyibjonov**의 [Ride Around SF](https://github.com/asadbekdev/ride-around-sf)를 한국어로 옮긴 비공식 포크입니다. 코드의 원작 [MIT 라이선스](LICENSE)와 [원작 데이터 라이선스](DATA-LICENSE.md)를 유지합니다.
 
-Not connected with any scooter company or with the City of San Francisco.
+- 도시는 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) 및 다른 공개 데이터를 바탕으로 합니다. 원작이 배포한 도시 데이터는 [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/)에 따릅니다. 게임 화면에도 OSM 출처를 표시했습니다.
+- 지형 타일: Tilezen/Mapzen [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) 및 [원자료 목록](https://github.com/tilezen/joerd/blob/master/docs/data-sources.md). 미국 지역에는 USGS 3DEP/NED 및 저해상도 바탕 ETOPO1(NOAA/NCEI) 자료가 쓰일 수 있습니다.
+- 모델, 텍스처, 소리, 글꼴의 제작자와 개별 라이선스는 [credits.json](public/credits.json) 및 게임 메뉴의 "출처 및 크레딧"에서 확인할 수 있습니다. 원작 저장소에서 `own work`로 표기한 바퀴·킥보드 및 텐트·천 에셋은 수정하지 않았으며, 여기에 별도 에셋 라이선스를 새로 부여하지 않습니다.
+- 이 배포판에 추가된 Noto Sans KR 한글 서브셋: [SIL Open Font License 1.1](public/OFL-NotoSansKR.txt).
