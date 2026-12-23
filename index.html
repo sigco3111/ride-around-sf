@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
@@ -7,48 +7,46 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Ride Around SF">
+<meta name="apple-mobile-web-app-title" content="샌프란시스코 라이딩">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<title>Ride Around SF</title>
+<title>샌프란시스코 라이딩</title>
 <script src="journey/early.js" defer></script>
-<meta name="description" content="Fly in over the bay, step on a scooter and ride the hills of San Francisco in your browser.">
-<link rel="canonical" href="https://ridearoundsf.com/">
+<meta name="description" content="만 위를 날아들어 킥보드를 타고 샌프란시스코의 언덕을 달려 보세요. 브라우저에서 바로 플레이할 수 있습니다.">
+<link rel="canonical" href="https://sigco3111.github.io/ride-around-sf/">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Ride Around SF">
-<meta property="og:title" content="Ride Around SF">
-<meta property="og:description" content="Fly in over the bay, step on a scooter and ride the hills of San Francisco in your browser.">
-<meta property="og:url" content="https://ridearoundsf.com/">
-<meta property="og:image" content="https://ridearoundsf.com/card.jpg">
+<meta property="og:site_name" content="샌프란시스코 라이딩">
+<meta property="og:title" content="샌프란시스코 라이딩">
+<meta property="og:description" content="만 위를 날아들어 킥보드를 타고 샌프란시스코의 언덕을 달려 보세요. 브라우저에서 바로 플레이할 수 있습니다.">
+<meta property="og:url" content="https://sigco3111.github.io/ride-around-sf/">
+<meta property="og:image" content="https://sigco3111.github.io/ride-around-sf/card.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A rider on a lime-green scooter at the top of California Street, with the Bay Bridge in the sunrise at the end of it">
+<meta property="og:image:alt" content="캘리포니아가 꼭대기의 연두색 킥보드, 길 끝의 베이 브리지 너머로 떠오르는 해">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Ride Around SF">
-<meta name="twitter:description" content="Fly in over the bay, step on a scooter and ride the hills of San Francisco in your browser.">
-<meta name="twitter:image" content="https://ridearoundsf.com/card.jpg">
-<meta name="twitter:image:alt" content="A rider on a lime-green scooter at the top of California Street, with the Bay Bridge in the sunrise at the end of it">
+<meta name="twitter:title" content="샌프란시스코 라이딩">
+<meta name="twitter:description" content="만 위를 날아들어 킥보드를 타고 샌프란시스코의 언덕을 달려 보세요. 브라우저에서 바로 플레이할 수 있습니다.">
+<meta name="twitter:image" content="https://sigco3111.github.io/ride-around-sf/card.jpg">
+<meta name="twitter:image:alt" content="캘리포니아가 꼭대기의 연두색 킥보드, 길 끝의 베이 브리지 너머로 떠오르는 해">
 <script>
-// counts visits (docs/count.md, docs/log.md): only on the real addresses (the old one still works), and not for robots
-(function () { var n = navigator; if (!/^ridearoundsf\.(com|asadbek\.cloud)$/.test(location.hostname) || n.webdriver && !/[?&]count\b/.test(location.search)) return;
-  var oa = window.oa = function () { oa.q.push([].slice.call(arguments)); }; oa.q = [];
-  setTimeout(function () { var s = document.createElement('script'); s.async = true; s.fetchPriority = 'low'; s.src = 'oa-0.8.0.js'; s.dataset.key = 'oa_pk_tLwxcKfviGvnnsSKWtEMGeknmnraZa75'; s.dataset.collector = 'https://c.analytics.asadbek.cloud'; s.dataset.respectGpc = s.dataset.respectDnt = 'false'; document.head.appendChild(s); }, 700); })();
 // a browser too old to read the game's code
-addEventListener('error', function (e) { if (window.scoot || !(e.error instanceof SyntaxError)) return; if (window.oa) window.oa('track', 'cannot_run', { why: 'old browser' }); if (window.noGame) window.noGame(); });
+addEventListener('error', function (e) { if (window.scoot || !(e.error instanceof SyntaxError)) return; if (window.noGame) window.noGame(); });
 window.noGame = function (graphics) {
   var t = window.journeyTitle, u = navigator.userAgent; if (t && t.leave) { t.leave(true); if (t.allow) t.allow(); if (t.here) t.here(); }
-  var how = /iPhone|iPad/.test(u) ? 'If your device is in Lockdown Mode, switch that off for this website.' : /Android|Mobi/.test(u) ? 'If you came here from inside another app, open the page in Chrome or Firefox.' : /Firefox/.test(u) ? 'In Firefox: Settings, General, Performance, tick \u201cUse recommended performance settings\u201d, then restart it.' : /Edg/.test(u) ? 'In Edge: Settings, search for \u201cgraphics acceleration\u201d, switch it on, then restart it.' : /Chrome/.test(u) ? 'In Chrome: Settings, System, switch on \u201cUse graphics acceleration when available\u201d, then restart it.' : 'Update your browser, or try Chrome or Firefox.';
+  var how = /iPhone|iPad/.test(u) ? '이 페이지의 3D 실행이 제한되면 다른 기기에서 열어 보세요.' : /Android|Mobi/.test(u) ? '앱 안에서 열었다면 Chrome이나 Firefox에서 다시 열어 보세요.' : /Firefox/.test(u) ? 'Firefox 설정의 일반 → 성능에서 권장 성능 설정을 확인한 후 다시 시작하세요.' : /Edg/.test(u) ? 'Edge 설정에서 그래픽 가속을 검색하고 켠 뒤 다시 시작하세요.' : /Chrome/.test(u) ? 'Chrome 설정의 시스템에서 그래픽 가속을 켠 뒤 다시 시작하세요.' : '브라우저를 업데이트하거나 Chrome 또는 Firefox에서 열어 보세요.';
   var p = '<p style="margin:0 auto 10px;max-width:40ch;font-size:17px;line-height:1.45">', b = '<button style="margin:0;border:0;border-radius:10px;padding:14px 18px 13px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;touch-action:manipulation;', ui = document.getElementById('ui');
-  ui.innerHTML = '<div style="position:absolute;inset:0;overflow:auto;display:grid;place-content:safe center;padding:24px;text-align:center;pointer-events:auto;color:#17292c;background:linear-gradient(#b9c4c2,#f3dcb9)"><p style="margin:0 auto 10px;font-size:26px;line-height:1.15;font-weight:700">' + (graphics ? 'This browser has no 3D graphics right now' : 'The city cannot be drawn here') + '</p>' + p + (graphics ? 'The city needs them. ' + how : 'It needs a current Chrome, Edge, Safari or Firefox.') + '</p>' + p + 'Or open ridearoundsf.com in another browser or on another device.</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px">' + b + 'background:#a83420;color:#fffaf0">Try again</button>' + b + 'background:rgba(255,250,240,.72);color:#17292c">Copy the link</button></div></div>';
-  var l = ui.querySelectorAll('button'); l[0].onclick = function () { location.reload(); }; l[1].onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText('https://ridearoundsf.com/') : Promise.reject()).then(function () { l[1].textContent = 'Copied'; }, function () { l[1].textContent = 'ridearoundsf.com'; }); };
+  ui.innerHTML = '<div style="position:absolute;inset:0;overflow:auto;display:grid;place-content:safe center;padding:24px;text-align:center;pointer-events:auto;color:#17292c;background:linear-gradient(#b9c4c2,#f3dcb9)"><p style="margin:0 auto 10px;font-size:26px;line-height:1.15;font-weight:700">' + (graphics ? '현재 이 브라우저에서 3D 그래픽을 사용할 수 없습니다' : '이 환경에서는 도시를 표시할 수 없습니다') + '</p>' + p + (graphics ? '이 게임에는 3D 그래픽이 필요합니다. ' + how : '최신 Chrome, Edge, Safari 또는 Firefox에서 열어 보세요.') + '</p>' + p + '다른 브라우저나 기기에서 이 페이지를 열어 보세요.</p><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:12px">' + b + 'background:#a83420;color:#fffaf0">다시 시도</button>' + b + 'background:rgba(255,250,240,.72);color:#17292c">링크 복사</button></div></div>';
+  var l = ui.querySelectorAll('button'); l[0].onclick = function () { location.reload(); }; l[1].onclick = function () { (navigator.clipboard ? navigator.clipboard.writeText(new URL('./', document.baseURI).href) : Promise.reject()).then(function () { l[1].textContent = '복사됨'; }, function () { l[1].textContent = '주소 표시줄에서 링크를 복사하세요'; }); };
 };
 </script>
 <style>
+@font-face{font-family:Hangul;src:url('/hangul.woff2') format('woff2');font-weight:100 900;font-display:swap;unicode-range:U+1100-11FF,U+3130-318F,U+AC00-D7AF}
+.osm-credit{position:fixed;z-index:95;inset:auto max(8px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) auto;max-width:95vw;padding:2px 6px;border-radius:6px;background:#fffef2;color:#17292c;font:600 11px/1.4 system-ui,sans-serif}.osm-credit a{color:inherit}
 html, body { margin: 0; height: 100%; overflow: hidden; overscroll-behavior: none; background: #a9bccb; -webkit-tap-highlight-color: transparent; }
-body { user-select: none; -webkit-user-select: none; font: 500 15px/1.4 system-ui, sans-serif; color: #fff; }
+body { user-select: none; -webkit-user-select: none; font: 500 15px/1.4 Hangul, system-ui, sans-serif; color: #fff; }
 #view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
 #ui { position: fixed; inset: 0; pointer-events: none; }
 </style>
 </head>
-<body><canvas id="view" tabindex="0"></canvas><div id="ui"></div><script type="module" src="/src/main.ts"></script></body>
+<body><canvas id="view" tabindex="0"></canvas><div id="ui"></div><aside class="osm-credit"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener">ODbL</a></aside><script type="module" src="/src/main.ts"></script></body>
 </html>
